@@ -3,6 +3,18 @@ const _number = r'(\d+(\.\d+)?|\.\d+)';
 final _expression = RegExp('^[+-]?$_number([+-]$_number)*\$');
 final _term = RegExp('[+-]?$_number');
 
+/// Cash-register entry: each charge's digits are cents, so typing 1, 2, 3
+/// gives "1,23" and "1250+3" gives "12,50+0,03". Keeps only digits, + and -.
+String cashierAmount(String input) => input
+    .replaceAll(RegExp(r'[^\d+-]'), '')
+    .replaceAllMapped(RegExp(r'\d+'), (m) {
+      final digits = m[0]!.replaceFirst(RegExp('^0+'), '');
+      // All zeros clears the charge, so backspacing "0,01" empties the field.
+      if (digits.isEmpty) return '';
+      final d = digits.padLeft(3, '0');
+      return '${d.substring(0, d.length - 2)},${d.substring(d.length - 2)}';
+    });
+
 /// Sum of an amount like "12,50 + 3.2 - 1", or null if it is not valid.
 /// Accepts comma or dot as decimal separator.
 double? evaluateAmount(String input) {

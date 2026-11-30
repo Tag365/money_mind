@@ -63,7 +63,7 @@ void main() {
 
   testWidgets('saves a summed expense and updates the balance', (tester) async {
     await openForm(tester);
-    await enterStatement(tester, amount: '12,50 + 3');
+    await enterStatement(tester, amount: '12,50 + 3,00');
     expect(find.text('= 15,50 €'), findsOneWidget);
 
     await save(tester);
@@ -98,7 +98,7 @@ void main() {
     await tester.pump();
     expect(find.text('Income'), findsOneWidget);
 
-    await enterStatement(tester, amount: '100');
+    await enterStatement(tester, amount: '100,00');
     await save(tester);
 
     expect((await statements(tester)).single.amount, 100);
@@ -161,7 +161,7 @@ void main() {
     expect(find.text('12,50'), findsOneWidget);
     expect(find.text('Auto'), findsOneWidget);
 
-    await enterStatement(tester, title: 'Dinner', amount: '20');
+    await enterStatement(tester, title: 'Dinner', amount: '20,00');
     await tester.tap(find.text('Save changes'));
     await tester.pumpAndSettle();
 
@@ -241,7 +241,7 @@ void main() {
       },
     );
     expect(find.text('Giro'), findsOneWidget);
-    await tester.enterText(find.widgetWithText(TextFormField, '0,00'), '9');
+    await tester.enterText(find.widgetWithText(TextFormField, '0,00'), '9,00');
     await tester.enterText(find.widgetWithText(TextFormField, 'Title'), 'sal');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Salary').last);
