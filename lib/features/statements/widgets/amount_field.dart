@@ -60,9 +60,12 @@ class AmountField extends StatelessWidget {
             prefixIcon: const Icon(Icons.euro_sharp),
             suffixIcon: trailing,
           ),
-          // signed: shows a minus key on the number keyboard. No decimal key:
-          // digits fill in from the cents, like a cash register.
-          keyboardType: const TextInputType.numberWithOptions(signed: true),
+          // signed: shows a minus key on the number keyboard. The decimal key
+          // types 00: digits fill in from the cents, like a cash register.
+          keyboardType: const TextInputType.numberWithOptions(
+            decimal: true,
+            signed: true,
+          ),
           inputFormatters: [cashierFormatter],
           validator: (value) {
             final amount = evaluateAmount(value ?? '');

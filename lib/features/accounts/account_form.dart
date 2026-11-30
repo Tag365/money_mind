@@ -139,6 +139,7 @@ class _AccountFormState extends State<AccountForm> {
                               // keyboard. Typed like a cash register.
                               keyboardType:
                                   const TextInputType.numberWithOptions(
+                                    decimal: true,
                                     signed: true,
                                   ),
                               inputFormatters: [cashierFormatter],

@@ -18,8 +18,14 @@ String cashierAmount(String input) => input
     });
 
 /// Applies [cashierAmount] to each keystroke, keeping the cursor at the end.
-final cashierFormatter = TextInputFormatter.withFunction((_, value) {
-  final text = cashierAmount(value.text);
+/// The keyboard's , and . keys type 00, to skip the cents.
+final cashierFormatter = TextInputFormatter.withFunction((old, value) {
+  final typed = value.text;
+  final separator =
+      typed.length == old.text.length + 1 &&
+      typed.startsWith(old.text) &&
+      (typed.endsWith(',') || typed.endsWith('.'));
+  final text = cashierAmount(separator ? '${old.text}00' : typed);
   return TextEditingValue(
     text: text,
     selection: TextSelection.collapsed(offset: text.length),

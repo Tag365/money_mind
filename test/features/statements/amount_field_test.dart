@@ -68,6 +68,21 @@ void main() {
     }
   });
 
+  testWidgets('the , and . keys type 00', (tester) async {
+    await show(tester);
+
+    await type(tester, '12');
+    await type(tester, '0,12,');
+    expect(controller.text, '12,00');
+    await type(tester, '12,00+5');
+    await type(tester, '12,00+0,05.');
+    expect(controller.text, '12,00+5,00');
+    // Typed on an empty field: just 0.
+    await type(tester, '');
+    await type(tester, ',');
+    expect(controller.text, '');
+  });
+
   testWidgets('accepts only a positive amount', (tester) async {
     await show(tester);
 
