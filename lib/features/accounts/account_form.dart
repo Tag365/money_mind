@@ -54,7 +54,7 @@ class _AccountFormState extends State<AccountForm> {
       if (mounted) Navigator.pop(context, account.id);
       return;
     }
-    final double initialBalance = evaluateAmount(balanceController.text)!;
+    final double initialBalance = evaluateAmount(balanceController.text) ?? 0;
     int accountId = await databaseService.addAccount(
       accountNameController.text,
       accountType!,
@@ -131,19 +131,21 @@ class _AccountFormState extends State<AccountForm> {
                                 labelText: "Initial balance",
                                 helperText:
                                     "Negative if you owe it, e.g. a credit card",
+                                // Typing 0 empties the field, so empty is 0.
+                                hintText: '0,00',
                                 prefixIcon: Icon(Icons.euro_sharp),
                               ),
-                              // signed: shows a minus key on the number keyboard.
+                              // signed: shows a minus key on the number
+                              // keyboard. Typed like a cash register.
                               keyboardType:
                                   const TextInputType.numberWithOptions(
-                                    decimal: true,
                                     signed: true,
                                   ),
+                              inputFormatters: [cashierFormatter],
                               validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Please enter an initial balance';
-                                }
-                                if (evaluateAmount(value) == null) {
+                                if (value != null &&
+                                    value.isNotEmpty &&
+                                    evaluateAmount(value) == null) {
                                   return 'Please enter a valid number';
                                 }
                                 return null;
