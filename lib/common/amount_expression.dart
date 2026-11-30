@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+
 // A number may leave out the leading 0: ",21" is 0,21.
 const _number = r'(\d+(\.\d+)?|\.\d+)';
 final _expression = RegExp('^[+-]?$_number([+-]$_number)*\$');
@@ -14,6 +16,15 @@ String cashierAmount(String input) => input
       final d = digits.padLeft(3, '0');
       return '${d.substring(0, d.length - 2)},${d.substring(d.length - 2)}';
     });
+
+/// Applies [cashierAmount] to each keystroke, keeping the cursor at the end.
+final cashierFormatter = TextInputFormatter.withFunction((_, value) {
+  final text = cashierAmount(value.text);
+  return TextEditingValue(
+    text: text,
+    selection: TextSelection.collapsed(offset: text.length),
+  );
+});
 
 /// Sum of an amount like "12,50 + 3.2 - 1", or null if it is not valid.
 /// Accepts comma or dot as decimal separator.

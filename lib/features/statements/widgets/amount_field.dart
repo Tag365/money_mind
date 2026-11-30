@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:money_mind/common/amount_expression.dart';
 import 'package:money_mind/common/money_text.dart';
 
@@ -64,15 +63,7 @@ class AmountField extends StatelessWidget {
           // signed: shows a minus key on the number keyboard. No decimal key:
           // digits fill in from the cents, like a cash register.
           keyboardType: const TextInputType.numberWithOptions(signed: true),
-          inputFormatters: [
-            TextInputFormatter.withFunction((_, value) {
-              final text = cashierAmount(value.text);
-              return TextEditingValue(
-                text: text,
-                selection: TextSelection.collapsed(offset: text.length),
-              );
-            }),
-          ],
+          inputFormatters: [cashierFormatter],
           validator: (value) {
             final amount = evaluateAmount(value ?? '');
             if (amount == null || amount < 0 || (amount == 0 && !allowZero)) {
