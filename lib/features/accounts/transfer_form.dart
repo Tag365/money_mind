@@ -110,10 +110,12 @@ class _TransferFormState extends State<TransferForm> {
                 helperText: widget.amountHelper,
                 prefixIcon: const Icon(Icons.euro_sharp),
               ),
+              // Typed like a cash register, as in AmountField.
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
                 signed: true,
               ),
+              inputFormatters: [cashierFormatter],
               validator: (value) {
                 final amount = evaluateAmount(value ?? '');
                 if (amount == null || amount <= 0) {

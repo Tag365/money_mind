@@ -51,7 +51,7 @@ void main() {
     );
     await tester.enterText(
       find.widgetWithText(TextFormField, 'Initial balance'),
-      '250,5',
+      '250,50',
     );
     await submit(tester);
 
@@ -96,9 +96,24 @@ void main() {
     await submit(tester);
 
     expect(find.text('Please enter an account name'), findsOneWidget);
-    expect(find.text('Please enter an initial balance'), findsOneWidget);
     final accounts = await tester.runAsync(() => db.select(db.accounts).get());
     expect(accounts, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('an empty balance opens the account at 0', (tester) async {
+    await openForm(tester);
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Account name'),
+      'Cash',
+    );
+    await submit(tester);
+
+    expect(find.byType(AccountForm), findsNothing);
+    final account = await tester.runAsync(
+      () => db.select(db.accounts).getSingle(),
+    );
+    expect(account!.balance, 0);
     await tester.pumpWidget(const SizedBox());
   });
 
